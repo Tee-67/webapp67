@@ -1,0 +1,38 @@
+@media print { 
+    nav, #dashboard, .controls { display: none !important; } 
+    #preview-viewport { overflow: visible !important; height: auto !important; background: white !important; cursor: default !important; } 
+    #a4-wrapper { transform: none !important; margin: 0 !important; padding: 0 !important; }
+    .a4-page { margin: 0 !important; box-shadow: none !important; border: none !important; page-break-after: always; }
+}
+
+#preview-viewport { 
+    cursor: grab; 
+    background: #0b1120; 
+    overflow: hidden; 
+    height: calc(100vh - 64px); 
+    position: relative; 
+    width: 100%; 
+    touch-action: none; 
+}
+
+#a4-wrapper { 
+    transition: transform 0.1s ease-out; 
+    transform-origin: top center; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    padding: 50px 0; 
+    pointer-events: none; 
+    width: 100%;
+}
+
+.a4-page { pointer-events: auto; }
+
+.controls { 
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); 
+    z-index: 100; display: flex; align-items: center; gap: 20px; 
+    background: rgba(255,255,255,0.9); padding: 15px 35px; border-radius: 100px; 
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); border: 2px solid #FFC600; backdrop-filter: blur(20px);
+}
+
+.scrollbar-hide::-webkit-scrollbar { display: none; }
